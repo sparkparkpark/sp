@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="선정의 사진 포트폴리오">
+  <title>Photography | 선정</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <div id="header"></div>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Page Header -->
+    <header class="page-header">
+      <div class="container">
+        <h1 class="page-title">Photography</h1>
+        <p class="page-description">렌즈를 통해 바라본 세상의 순간들</p>
+      </div>
+    </header>
+
+    <!-- Gallery Section -->
+    <section class="section">
+      <div class="container">
+        <!-- Category Filter (선택사항) -->
+        <div class="gallery-filter">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="landscape">풍경</button>
+          <button class="filter-btn" data-filter="street">거리</button>
+          <button class="filter-btn" data-filter="portrait">인물</button>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div class="gallery-grid">
+          <!--
+            사진 추가 방법:
+            아래 형식으로 div를 추가하세요.
+            data-category 속성으로 카테고리 구분이 가능합니다.
+          -->
+
+          <!-- 예시 아이템들 (실제 이미지로 교체하세요) -->
+          <div class="gallery-item" data-category="landscape">
+            <!-- <img src="images/photo-1.jpg" alt="풍경 사진 1"> -->
+            <div style="aspect-ratio: 4/3; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+            <p class="caption">풍경 사진 제목</p>
+          </div>
+
+          <div class="gallery-item" data-category="street">
+            <!-- <img src="images/photo-2.jpg" alt="거리 사진 1"> -->
+            <div style="aspect-ratio: 4/3; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
+            <p class="caption">거리 사진 제목</p>
+          </div>
+
+          <div class="gallery-item" data-category="portrait">
+            <!-- <img src="images/photo-3.jpg" alt="인물 사진 1"> -->
+            <div style="aspect-ratio: 4/3; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"></div>
+            <p class="caption">인물 사진 제목</p>
+          </div>
+
+          <div class="gallery-item" data-category="landscape">
+            <!-- <img src="images/photo-4.jpg" alt="풍경 사진 2"> -->
+            <div style="aspect-ratio: 4/3; background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);"></div>
+            <p class="caption">풍경 사진 제목</p>
+          </div>
+
+          <div class="gallery-item" data-category="street">
+            <!-- <img src="images/photo-5.jpg" alt="거리 사진 2"> -->
+            <div style="aspect-ratio: 4/3; background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);"></div>
+            <p class="caption">거리 사진 제목</p>
+          </div>
+
+          <div class="gallery-item" data-category="portrait">
+            <!-- <img src="images/photo-6.jpg" alt="인물 사진 2"> -->
+            <div style="aspect-ratio: 4/3; background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);"></div>
+            <p class="caption">인물 사진 제목</p>
+          </div>
+
+          <!--
+            추가 사진 템플릿:
+
+            <div class="gallery-item" data-category="landscape">
+              <img src="images/your-photo.jpg" alt="사진 설명">
+              <p class="caption">사진 제목</p>
+            </div>
+          -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <div id="footer"></div>
+
+  <script src="js/components.js"></script>
+  <script>
+    // Gallery Filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+
+        galleryItems.forEach(item => {
+          if (filter === 'all' || item.dataset.category === filter) {
+            item.style.display = 'block';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
